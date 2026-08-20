@@ -1,46 +1,89 @@
-// Queue using linked list 
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
-class Node{
-    public:
+
+class Node {
+public:
     int info;
-    Node *next;
-    Node(int data){
-        info = data;
-        next =NULL;
+    Node* next;
+
+    Node(int val) {
+        info = val;
+        next = nullptr;
     }
 };
-Node *front, *rear;               // front - deletion , rear- insertion
-bool isEmpty()
-{
+
+Node* front;
+Node* rear;
+
+bool isEmpty() {
     return front == NULL;
 }
-void traverse()
-{
-    if (front ==NULL)
-    {
-        COUT<<"Empty Queue";
+
+void traverse() {
+    if (front == NULL) {
+        cout << "Queue is empty." << endl;
         return;
     }
-    Node *trmp = front;
-    while( temp!=NULL){
-        cout<<temp -> info <<" ";
-        temp=temp->next;
+
+    Node* temp = front;
+
+    while (temp != NULL) {
+        cout << temp->info << " ";
+        temp = temp->next;
     }
-    cout<<endl;
-    cout<<"Front = "<<front 
+
+    cout << endl;
+    cout << "Front: " << front->info
+         << " Rear: " << rear->info << endl;
 }
-void enqueue(int info)
-{
-    Node *newNode = new Node(info);
-    if(front ==NULL)
-    {
+
+void enqueue(int val) {
+    Node* newNode = new Node(val);
+
+    if (front == NULL) {
         front = newNode;
-        rear=newNode;
+        rear = newNode;
     }
-    else
-    {
-        rear ->  next = newNode;
-        rear=newNode;
+    else {
+        rear->next = newNode;
+        rear = newNode;
     }
+}
+
+void dequeue() {
+    if (front == NULL) {
+        cout << "Queue is empty." << endl;
+        return;
+    }
+
+    Node* temp = front;
+    front = front->next;
+    delete temp;
+
+    // Important: if the queue becomes empty
+    if (front == NULL) {
+        rear = NULL;
+    }
+}
+
+int main() {
+    front = rear = NULL;
+
+    if (isEmpty()) {
+        cout << "Queue is empty." << endl;
+    }
+
+    enqueue(10);
+    enqueue(20);
+
+    cout << "Queue elements: ";
+    traverse();
+
+    cout << "Dequeue:" << endl;
+    dequeue();
+
+    cout << "Queue after dequeue: ";
+    traverse();
+
+    return 0;
 }
