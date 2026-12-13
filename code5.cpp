@@ -6,30 +6,23 @@ struct Node
     int data;
     Node* next;
 };
-
 class Queue
 {
     Node* front;
     Node* rear;
-
 public:
-
     Queue()
     {
         front = rear = NULL;
     }
-
     bool isEmpty()
     {
         return front == NULL;
     }
-
     void enqueue(int info)
     {
         Node* newNode = new Node;
-
         newNode->data = info;
-
         if (front == NULL)
         {
             front = rear = newNode;
