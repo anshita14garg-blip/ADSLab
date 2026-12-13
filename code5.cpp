@@ -1,6 +1,5 @@
 #include <iostream>
 using namespace std;
-
 struct Node
 {
     int data;
@@ -37,7 +36,6 @@ public:
 
         cout << info << " inserted" << endl;
     }
-
     int dequeue()
     {
         if (isEmpty())
