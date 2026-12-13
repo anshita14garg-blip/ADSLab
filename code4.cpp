@@ -95,14 +95,10 @@ int main()
     q.enqueue(30);
     q.enqueue(40);
     q.enqueue(50);
-
     q.display();
-
     q.dequeue();
     q.dequeue();
-
     q.display();
-
     q.enqueue(60);
     q.enqueue(70);
 
