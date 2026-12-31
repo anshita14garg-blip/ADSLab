@@ -17,7 +17,6 @@ bool complete_tree(Tree *root){
         return true;
     queue<Tree*> q;
     q.push(root);
-
     bool flag = false;
 
     while (!q.empty()) {
