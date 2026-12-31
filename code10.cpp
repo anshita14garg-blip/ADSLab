@@ -40,7 +40,6 @@ bool complete_tree(Tree *root){
             q.push(curr->right);
         }
     }
-
     return true;
 }
 int main(){
