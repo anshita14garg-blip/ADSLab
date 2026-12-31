@@ -17,7 +17,6 @@ int countLeaf(Node* root) {
     if (root->l == nullptr && root->r == nullptr) {
         return 1;
     }
-
     return countLeaf(root->l) + countLeaf(root->r);
 }
 void inorder(Node* root) {
