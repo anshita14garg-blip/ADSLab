@@ -15,7 +15,6 @@ class Tree{
 bool complete_tree(Tree *root){
     if (root == nullptr)
         return true;
-
     queue<Tree*> q;
     q.push(root);
 
