@@ -10,7 +10,6 @@ struct Node {
         l = r = nullptr;
     }
 };
-
 int countLeaf(Node* root) {
     if (root == nullptr) {
         return 0;
